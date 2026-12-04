@@ -1,0 +1,4 @@
+Internal business policy — synthetic evaluation fixture.
+Supplier invoices must be approved by the finance manager before payment.
+The standard invoice settlement deadline is 45 days after issuance.
+This policy does not specify a late-payment penalty.

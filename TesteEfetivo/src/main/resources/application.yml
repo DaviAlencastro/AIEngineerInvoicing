@@ -1,0 +1,58 @@
+server:
+  address: 127.0.0.1
+  port: ${APP_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  application:
+    name: document-intelligence
+  datasource:
+    url: jdbc:h2:file:${APP_DATA_DIR:./data}/database/intelligence;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ${LOCAL_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+  servlet:
+    multipart:
+      # Parser limit permits individual application-level failures in a batch.
+      # The service still enforces 20 MB per document before reading it.
+      max-file-size: 205MB
+      max-request-size: 205MB
+      file-size-threshold: 0
+  jackson:
+    default-property-inclusion: non_null
+  flyway:
+    enabled: true
+logging:
+  level:
+    org.springframework.ai: ERROR
+    org.apache.pdfbox: ERROR
+app:
+  data-dir: ${APP_DATA_DIR:./data}
+  max-documents: 10
+  max-file-bytes: 20971520
+  max-pages: 10
+  max-characters: 50000
+  chunk-characters: 1600
+  chunk-overlap: 200
+  retrieval-top-k: 6
+  retrieval-min-score: ${RETRIEVAL_MIN_SCORE:0.25}
+  retrieval-relative-score: ${RETRIEVAL_RELATIVE_SCORE:0.65}
+  evidence-token-budget: 4000
+  history-token-budget: 4000
+  question-max-characters: 2000
+  max-conversations: 20
+  conversation-ttl: 60m
+  max-history-turns: 10
+  ai:
+    base-url: ${LLM_BASE_URL:}
+    api-key: ${LLM_API_KEY:}
+    chat-model: ${LLM_MODEL:}
+    embedding-model: ${EMBEDDING_MODEL:}
+    chat-path: ${LLM_CHAT_PATH:}
+    embeddings-path: ${LLM_EMBEDDINGS_PATH:}
+    timeout: 45s
+    temperature: ${LLM_TEMPERATURE:0}
+    max-tokens: ${LLM_MAX_TOKENS:}
+    max-completion-tokens: ${LLM_MAX_COMPLETION_TOKENS:1000}

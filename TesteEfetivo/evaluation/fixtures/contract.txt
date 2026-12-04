@@ -1,0 +1,6 @@
+Contrato de prestação de serviços — exemplo sintético.
+Cliente: Empresa Exemplo Ltda.
+Fornecedor: Serviços Alfa Ltda.
+O pagamento deve ser realizado em até 30 dias após a emissão da fatura.
+Em caso de atraso, aplica-se multa de 2% sobre o valor da fatura.
+O contrato pode ser encerrado mediante aviso prévio de 60 dias.

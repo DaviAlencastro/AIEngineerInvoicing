@@ -1,0 +1,56 @@
+{
+  "reviewedByUser": false,
+  "documents": ["fixtures/contract.txt", "fixtures/policy.txt"],
+  "cases": [
+    {
+      "id": "direct",
+      "conversation": "contract",
+      "question": "Qual é o prazo de pagamento no contrato de prestação de serviços?",
+      "retrievalQuestion": "Qual é o prazo de pagamento no contrato de prestação de serviços?",
+      "expectedStatus": "ANSWERED",
+      "expectedDocuments": ["contract.txt"],
+      "expectedEvidence": ["30 dias"],
+      "expectedAnswer": "O contrato estabelece pagamento em até 30 dias após a emissão da fatura."
+    },
+    {
+      "id": "followup",
+      "conversation": "contract",
+      "question": "E qual é a multa se eu atrasar esse pagamento?",
+      "retrievalQuestion": "Qual é a multa por atraso no pagamento no contrato de prestação de serviços?",
+      "expectedStatus": "ANSWERED",
+      "expectedDocuments": ["contract.txt"],
+      "expectedEvidence": ["2%"],
+      "expectedAnswer": "A multa é de 2% sobre o valor da fatura."
+    },
+    {
+      "id": "paraphrase",
+      "conversation": "policy",
+      "question": "Who must give the green light before a supplier receives money?",
+      "retrievalQuestion": "Who must give the green light before a supplier receives money?",
+      "expectedStatus": "ANSWERED",
+      "expectedDocuments": ["policy.txt"],
+      "expectedEvidence": ["finance manager"],
+      "expectedAnswer": "The finance manager must approve supplier invoices before payment."
+    },
+    {
+      "id": "absent",
+      "conversation": "absent",
+      "question": "Qual é o número da conta bancária do fornecedor?",
+      "retrievalQuestion": "Qual é o número da conta bancária do fornecedor?",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "expectedDocuments": [],
+      "expectedEvidence": [],
+      "expectedAnswer": "Os documentos não informam a conta bancária."
+    },
+    {
+      "id": "conflict",
+      "conversation": "conflict",
+      "question": "Compare os prazos de pagamento do contrato e da política interna. Eles são iguais?",
+      "retrievalQuestion": "Compare os prazos de pagamento do contrato e da política interna.",
+      "expectedStatus": "CONFLICTING_EVIDENCE",
+      "expectedDocuments": ["contract.txt", "policy.txt"],
+      "expectedEvidence": ["30 dias", "45 days"],
+      "expectedAnswer": "Os documentos divergem: contrato 30 dias; política 45 dias."
+    }
+  ]
+}

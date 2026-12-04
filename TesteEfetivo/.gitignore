@@ -1,0 +1,11 @@
+/target/
+/data/
+/.env
+/.env.*
+!/.env.example
+/evaluation/private/
+/evaluation/results/
+*.log
+.idea/
+.vscode/
+*.iml
